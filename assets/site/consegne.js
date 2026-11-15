@@ -54,6 +54,18 @@ window.CONSEGNE = [
       { etichetta: "Consenso informato", href: "C2/extras/consenso/consenso-informato.pdf" },
     ],
   },
+  {
+    id: "C3",
+    titolo: "Task, storyboard e prototipi",
+    periodo: "Novembre 2026",
+    descrizione: "Tre task con le loro analisi, uno storyboard su Marta e due prototipi in Figma, sul computer e sul telefono: sito web con estensione del browser e agente conversazionale. Alla fine, la scelta del prototipo.",
+    presentazione: "C3/presentazione/presentazione_animata.html",
+    pdf: "C3/presentazione/presentazione.pdf",
+    materiali: [
+      { etichetta: "Prototipi su Figma", href: "https://www.figma.com/design/20mqBlkaPGHdbXSKxe7fkz/brAInc-%E2%80%94-Brand-Identity---Design-System?node-id=24-5772&t=DITwT46budqAUNsE-1" },
+      { etichetta: "Storyboard", href: "C3/extras/storyboard/storyboard.pdf" },
+    ],
+  },
 ];
 
 /* Mostra in fondo una card tratteggiata per la consegna successiva, finché non viene aggiunta. */

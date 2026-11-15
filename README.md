@@ -71,6 +71,18 @@ soluzione, nome e proposta di valore di MyChoice.
 | Script del focus group | [PDF](C2/extras/script_focus_group/script-focus-group.pdf) |
 | Consenso informato | [PDF](C2/extras/consenso/consenso-informato.pdf) |
 
+### C3: task, storyboard e primi prototipi
+
+Dai bisogni della C2 ricaviamo tre task, raccontati in uno storyboard su Marta. Poi confrontiamo due
+prototipi low-fidelity, entrambi sul computer e sul telefono: sito web con estensione del browser e
+agente conversazionale. Alla fine scegliamo il primo.
+
+| Cosa | File |
+| --- | --- |
+| Presentazione | [PDF](C3/presentazione/presentazione.pdf), [versione animata](https://viganogabriele.github.io/progetto-fhci/C3/presentazione/presentazione_animata.html) |
+| Prototipi (wireframe) | [Figma](https://www.figma.com/design/20mqBlkaPGHdbXSKxe7fkz/brAInc-%E2%80%94-Brand-Identity---Design-System?node-id=24-5772&t=DITwT46budqAUNsE-1) |
+| Storyboard | [PDF](C3/extras/storyboard/storyboard.pdf), [vignette](C3/extras/storyboard) |
+
 ## Repository privata
 
 [`private`](private) è una repository separata (submodule) che usiamo noi del gruppo per la brutta e per tutto il resto che non pubblichiamo.
