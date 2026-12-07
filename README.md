@@ -83,6 +83,19 @@ agente conversazionale. Alla fine scegliamo il primo.
 | Prototipi (wireframe) | [Figma](https://www.figma.com/design/20mqBlkaPGHdbXSKxe7fkz/brAInc-%E2%80%94-Brand-Identity---Design-System?node-id=24-5772&t=DITwT46budqAUNsE-1) |
 | Storyboard | [PDF](C3/extras/storyboard/storyboard.pdf), [vignette](C3/extras/storyboard) |
 
+### C4: raffinamento del prototipo
+
+Partendo dal prototipo scelto nella C3 (sito web con estensione del browser) costruiamo il prototipo
+di MyChoice su Figma, sul computer e sul telefono. Descriviamo le scelte di design e prepariamo il
+documento per i valutatori esterni, che servirà per la valutazione euristica della C5.
+
+| Cosa | File |
+| --- | --- |
+| Scelte di design | [PDF](C4/documenti/scelte-di-design.pdf) |
+| Documento per i valutatori | [PDF](C4/documenti/guida-valutatori.pdf) |
+| Prototipo | [Figma](https://www.figma.com/design/Ej4TpT97PeEydIZ2jHoT1f/brAInc-C4?node-id=2003-219) |
+| Modulo per le segnalazioni | [Word](C4/modulo-segnalazioni.docx) |
+
 ## Repository privata
 
 [`private`](private) è una repository separata (submodule) che usiamo noi del gruppo per la brutta e per tutto il resto che non pubblichiamo.

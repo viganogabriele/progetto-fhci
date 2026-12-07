@@ -66,6 +66,18 @@ window.CONSEGNE = [
       { etichetta: "Storyboard", href: "C3/extras/storyboard/storyboard.pdf" },
     ],
   },
+  {
+    id: "C4",
+    titolo: "Raffinamento del prototipo",
+    periodo: "Dicembre 2026",
+    descrizione: "Il prototipo di MyChoice su Figma, sul computer e sul telefono, le scelte di design e il documento per i valutatori esterni.",
+    materiali: [
+      { etichetta: "Scelte di design", href: "C4/documenti/scelte-di-design.pdf" },
+      { etichetta: "Documento per i valutatori", href: "C4/documenti/guida-valutatori.pdf" },
+      { etichetta: "Prototipo su Figma", href: "https://www.figma.com/design/Ej4TpT97PeEydIZ2jHoT1f/brAInc-C4?node-id=2003-219" },
+      { etichetta: "Modulo per le segnalazioni", href: "C4/modulo-segnalazioni.docx" },
+    ],
+  },
 ];
 
 /* Mostra in fondo una card tratteggiata per la consegna successiva, finché non viene aggiunta. */
