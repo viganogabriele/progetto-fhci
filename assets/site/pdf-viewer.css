@@ -1,0 +1,448 @@
+/*
+  Visualizzatore PDF (assets/site/pdf-viewer.js). Riusa .viewer, .viewer-bar e .icon-btn del
+  visualizzatore delle presentazioni; qui ci sono solo le parti sue.
+*/
+
+.pdfv {
+  z-index: 30; /* sopra il visualizzatore delle presentazioni: un PDF si può aprire da lì */
+  --pdfv-match: oklch(90.5% 0.182 98.111 / 40%); /* yellow-300 */
+  --pdfv-match-current: oklch(85.2% 0.199 91.936 / 95%); /* yellow-400 */
+}
+
+/* ---------- barra ---------- */
+.pdfv .viewer-bar {
+  flex-wrap: wrap;
+}
+.pdfv .viewer-title {
+  display: block;
+  flex: 1;
+  margin-left: 4px;
+}
+.pdfv-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: auto;
+}
+.pdfv .icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+.pdfv .icon-btn[aria-pressed="true"],
+.pdfv .icon-btn[aria-expanded="true"] {
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: inset 0 0 0 1.5px var(--blue-soft);
+}
+/* gruppi di pulsanti in una pillola, come nel sito di PoliNetwork */
+.pdfv-group {
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-btn);
+  background: rgb(255 255 255 / 0.5);
+}
+.pdfv-group .icon-btn {
+  min-width: 40px;
+  padding: 0 10px;
+}
+.pdfv-zoom-value {
+  min-width: 58px !important;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px !important;
+}
+.pdfv-actual {
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- corpo: miniature e pagine ---------- */
+.pdfv-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  animation: rise 0.7s var(--ease) 0.06s both;
+}
+.pdfv-thumbs {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 188px;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-rect);
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.thumbs-open .pdfv-thumbs {
+  display: flex;
+}
+.pdfv-thumb {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.pdfv-thumb-frame {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #fff;
+  box-shadow: 0 6px 16px -10px rgb(17 86 174 / 0.5);
+  transition: border-color 0.2s;
+}
+.pdfv-thumb-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pdfv-thumb:hover .pdfv-thumb-frame {
+  border-color: var(--blue-3);
+}
+.pdfv-thumb[aria-current="page"] .pdfv-thumb-frame {
+  border-color: var(--blue-2);
+}
+.pdfv-thumb-num {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgb(15 23 42 / 0.55);
+}
+.pdfv-thumb[aria-current="page"] .pdfv-thumb-num {
+  background: var(--blue-2);
+}
+
+.pdfv-viewport {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable; /* la barra che compare non cambia la larghezza delle pagine */
+  border-radius: var(--r-rect);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  background: rgb(226 232 240 / 0.7); /* slate-200 */
+  outline-offset: -3px;
+}
+/* sottile e trasparente, come scrollbar-glass del sito di PoliNetwork */
+.pdfv-viewport,
+.pdfv-thumbs {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(15 23 42 / 0.22) transparent;
+}
+.pdfv-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* PAGE_GAP in pdf-viewer.js */
+  width: max-content;
+  min-width: 100%;
+  padding: 12px; /* PAGE_MARGIN */
+}
+/* due pagine affiancate si incontrano al centro: la sinistra va a destra, la destra a sinistra */
+.pdfv-pages.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+}
+.pdfv-slot {
+  display: flex;
+  justify-content: center;
+}
+.two > .pdfv-slot:nth-child(odd) {
+  justify-content: flex-end;
+}
+.two > .pdfv-slot:nth-child(even) {
+  justify-content: flex-start;
+}
+.pdfv-page {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --user-unit: 1;
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--r-img);
+  background: #fff;
+  box-shadow: 0 10px 30px -18px rgb(17 86 174 / 0.55);
+  contain: strict; /* quello che si disegna dentro non ricalcola niente fuori */
+}
+/* un disegno di prima di un ridimensionamento si allunga alla nuova misura, finché non è pronto il nuovo */
+.pdfv-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pdfv-page-error {
+  position: absolute;
+  inset: auto 16px 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.95);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.pdfv-links a {
+  position: absolute;
+  z-index: 2;
+  border-radius: 3px;
+}
+.pdfv-links a:hover {
+  background: var(--blue-soft);
+}
+
+.pdfv-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  font: 400 16px/1.4 var(--font-headline);
+  color: var(--text-2);
+}
+.pdfv-message[hidden] {
+  display: none;
+}
+.pdfv-message > i {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3.5px solid var(--blue-soft);
+  border-top-color: var(--blue);
+  animation: spin 0.9s linear infinite;
+}
+.pdfv-message.busy > i {
+  display: block;
+}
+
+/* ---------- ricerca: un pannello sopra l'angolo in alto a destra delle pagine ---------- */
+.pdfv-search {
+  position: absolute;
+  top: 10px;
+  right: 22px; /* oltre la barra di scorrimento */
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(440px, calc(100% - 32px));
+  padding: 6px;
+  border-radius: var(--r-btn);
+  background: rgb(255 255 255 / 0.82);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  animation: rise 0.35s var(--ease) both;
+}
+.pdfv-search[hidden] {
+  display: none;
+}
+.pdfv-search-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.pdfv-search-field svg.ico {
+  position: absolute;
+  left: 13px;
+  font-size: 16px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.pdfv-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 38px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 0 0 1.5px var(--grey);
+  font: 400 16px/1 var(--font-body);
+  color: var(--text);
+}
+.pdfv-search input:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.pdfv-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.pdfv-search-status {
+  flex: none;
+  padding: 0 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.pdfv-search-status:empty {
+  display: none;
+}
+.pdfv-search .icon-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0;
+}
+
+/* ---------- piede: pagina corrente ---------- */
+.pdfv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pdfv-foot output {
+  min-width: 128px;
+  text-align: center;
+  font: 500 14px/1 var(--font-headline);
+  font-variant-numeric: tabular-nums;
+  color: var(--title);
+}
+.pdfv-foot .icon-btn {
+  background: rgb(255 255 255 / 0.6);
+}
+
+/* ---------- livello di testo di pdf.js (da pdf_viewer.css, solo quello che serve) ---------- */
+.pdfv .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: 0;
+  opacity: 1;
+  line-height: 1;
+  text-align: initial;
+  /* senza la spaziatura del sito: le righe sono misurate per combaciare col disegno */
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  color-scheme: only light;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.pdfv .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.pdfv .textLayer > :not(.markedContent),
+.pdfv .textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.pdfv .textLayer .markedContent {
+  display: contents;
+}
+.pdfv .textLayer ::selection {
+  background: rgb(0 0 255 / 0.25);
+  background: color-mix(in srgb, AccentColor, transparent 50%);
+  color: transparent;
+}
+.pdfv .textLayer br::selection {
+  background: transparent;
+}
+.pdfv .textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.pdfv .textLayer.selecting .endOfContent {
+  top: 0;
+}
+/* i risultati: tutti in tinta leggera, quello scelto più forte (la regola la scrive pdf-viewer.js) */
+.pdfv .textLayer mark {
+  color: transparent;
+  /* annulla il mark a gradiente del sito (testo con background-clip: text) */
+  background: var(--pdfv-match);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  border-radius: 2px;
+}
+.pdfv-pages.searching .textLayer {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- schermi stretti ---------- */
+@media (max-width: 1023px) {
+  .pdfv-thumbs {
+    width: 120px;
+    padding: 8px;
+    gap: 8px;
+  }
+}
+@media (max-width: 960px) {
+  .pdfv .viewer-title {
+    display: block; /* il visualizzatore delle presentazioni lo nasconde: qui il nome del file serve */
+  }
+}
+@media (max-width: 640px) {
+  .pdfv .viewer-title {
+    order: 5;
+    flex-basis: 100%;
+    margin: 0 6px 2px;
+    font-size: 15px;
+  }
+  .pdfv-fit,
+  .pdfv-tools #pdfv-two {
+    display: none;
+  }
+  .pdfv-tools {
+    gap: 2px;
+  }
+  .pdfv-thumbs {
+    width: 96px;
+  }
+  .pdfv-search {
+    right: 10px;
+    width: calc(100% - 20px);
+  }
+  .pdfv-body {
+    gap: 8px;
+  }
+}
