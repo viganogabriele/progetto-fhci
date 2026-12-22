@@ -78,6 +78,15 @@ window.CONSEGNE = [
       { etichetta: "Modulo per le segnalazioni", href: "C4/modulo-segnalazioni.docx" },
     ],
   },
+  {
+    id: "C5",
+    titolo: "Valutazione euristica",
+    periodo: "Dicembre 2026",
+    descrizione: "La valutazione euristica di StudIA, il prototipo del gruppo FEMP: l'elenco condiviso delle violazioni, le impressioni generali e le raccomandazioni.",
+    materiali: [
+      { etichetta: "Valutazione di gruppo", href: "C5/valutazione-condivisa.pdf" },
+    ],
+  },
 ];
 
 /* Mostra in fondo una card tratteggiata per la consegna successiva, finché non viene aggiunta. */

@@ -96,6 +96,15 @@ documento per i valutatori esterni, che servirà per la valutazione euristica de
 | Prototipo | [Figma](https://www.figma.com/design/Ej4TpT97PeEydIZ2jHoT1f/brAInc-C4?node-id=2003-219) |
 | Modulo per le segnalazioni | [Word](C4/modulo-segnalazioni.docx) |
 
+### C5: valutazione euristica
+
+Valutiamo StudIA, il prototipo mid-fidelity del gruppo FEMP. Il documento unisce le tre valutazioni
+individuali in un elenco condiviso di 51 voci, con le impressioni generali e le raccomandazioni.
+
+| Cosa | File |
+| --- | --- |
+| Valutazione di gruppo | [PDF](C5/valutazione-condivisa.pdf) |
+
 ## Repository privata
 
 [`private`](private) è una repository separata (submodule) che usiamo noi del gruppo per la brutta e per tutto il resto che non pubblichiamo.
